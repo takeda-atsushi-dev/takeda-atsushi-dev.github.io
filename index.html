@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atsushi Takeda｜AI×業務自動化 フリーランス開発者</title>
+  <meta name="description" content="AIチャットボット構築・業務自動化ツール開発・Web制作を行うフリーランス開発者のポートフォリオです。">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0e0e13;
+      --surface: #17171f;
+      --surface2: #1f1f2a;
+      --border: #2b2b3a;
+      --accent: #c9a96e;
+      --accent-soft: #c9a96e1a;
+      --text: #ececf4;
+      --text-muted: #9494ae;
+      --radius: 14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section { padding: 64px 0; }
+    @media (min-width: 768px) {
+      section { padding: 88px 0; }
+    }
+
+    /* 見出し共通 */
+    .section-label {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(22px, 4.5vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 32px;
+    }
+
+    /* ナビ */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #0e0e13d9;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .nav-logo {
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    /* モバイルではナビリンクを絞る */
+    .nav-links a.optional { display: none; }
+    @media (min-width: 640px) {
+      .nav-links a.optional { display: inline; }
+    }
+
+    /* ヒーロー */
+    .hero {
+      padding: 80px 0 72px;
+      text-align: center;
+    }
+    @media (min-width: 768px) {
+      .hero { padding: 120px 0 100px; }
+    }
+    .hero .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 6.5vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.4;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .hero p {
+      margin: 20px auto 0;
+      max-width: 560px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+    .hero-cta {
+      margin-top: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+    @media (min-width: 640px) {
+      .hero-cta { flex-direction: row; justify-content: center; }
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: opacity .2s, transform .15s;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn-primary {
+      background: var(--accent);
+      color: #0e0e13;
+    }
+    .btn-primary:hover { opacity: .88; }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* できること */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .service {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+    }
+    .service .icon { font-size: 26px; }
+    .service h3 {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 12px 0 8px;
+    }
+    .service p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* 制作実績 */
+    .works-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 640px) {
+      .works-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .work {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color .25s, transform .25s;
+    }
+    .work:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+    .work-thumb {
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      border-bottom: 1px solid var(--border);
+    }
+    /* サムネイルの背景バリエーション */
+    .thumb-a { background: linear-gradient(135deg, #1d1a2e, #2a2340); }
+    .thumb-b { background: linear-gradient(135deg, #14202b, #1d3244); }
+    .thumb-c { background: linear-gradient(135deg, #241a20, #3a2733); }
+    .thumb-d { background: linear-gradient(135deg, #1a2420, #263a30); }
+    .thumb-e { background: linear-gradient(135deg, #242014, #3a3220); }
+    .thumb-f { background: linear-gradient(135deg, #1c1c26, #2c2c3e); }
+    .work-body { padding: 22px 20px 24px; }
+    .work-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 6px;
+      padding: 3px 10px;
+      margin-bottom: 10px;
+    }
+    .work h3 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .work p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+    .work .chips {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      font-size: 11px;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2px 10px;
+    }
+    .works-note {
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* 技術スタック */
+    .stack-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .stack-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .stack-item span {
+      color: var(--text-muted);
+      font-weight: 400;
+      font-size: 12px;
+      margin-left: 6px;
+    }
+
+    /* 進め方 */
+    .flow {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      counter-reset: step;
+    }
+    @media (min-width: 768px) {
+      .flow { grid-template-columns: repeat(3, 1fr); }
+    }
+    .flow-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      position: relative;
+    }
+    .flow-step::before {
+      counter-increment: step;
+      content: "0" counter(step);
+      display: block;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+    .flow-step h3 { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+    .flow-step p { font-size: 13px; color: var(--text-muted); }
+
+    /* お問い合わせ */
+    .contact {
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 48px 24px;
+    }
+    .contact h2 {
+      font-size: clamp(20px, 4vw, 26px);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .contact p {
+      color: var(--text-muted);
+      font-size: 14px;
+      max-width: 480px;
+      margin: 0 auto 28px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    /* ふわっと表示（控えめなアニメーション）
+       CSSのスクロール連動アニメーションのみで実装。
+       非対応ブラウザでは最初から表示されるため、コンテンツが隠れる事故がない */
+    @supports (animation-timeline: view()) {
+      .fade {
+        animation: fadeUp both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 40%;
+      }
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(14px); }
+        to   { opacity: 1; transform: none; }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fade { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a class="nav-logo" href="#">TAKEDA<span>.dev</span></a>
+    <div class="nav-links">
+      <a href="#services">できること</a>
+      <a href="#works">制作実績</a>
+      <a href="#stack" class="optional">技術</a>
+      <a href="#flow" class="optional">進め方</a>
+      <a href="#contact">相談する</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ヒーロー -->
+<header class="hero container">
+  <div class="badge">FREELANCE AI DEVELOPER</div>
+  <h1>AIで、<em>「手が回らない」</em>を<br>自動化する。</h1>
+  <p>中小企業・店舗向けに、AIチャットボットの構築、業務自動化ツールの開発、ホームページ制作を行うフリーランス開発者です。「毎日のこの作業、なんとかならないか」をツールにして解決します。</p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="#contact">無料で相談する</a>
+    <a class="btn btn-ghost" href="#works">制作実績を見る</a>
+  </div>
+</header>
+
+<!-- できること -->
+<section id="services">
+  <div class="container">
+    <div class="section-label">SERVICES</div>
+    <h2 class="section-title">できること</h2>
+    <div class="services-grid">
+      <div class="service fade">
+        <div class="icon">💬</div>
+        <h3>AIチャットボット構築</h3>
+        <p>予約受付・よくある質問への回答を24時間自動化。HPやLINEに組み込み、営業時間外の問い合わせを取りこぼしません。</p>
+      </div>
+      <div class="service fade">
+        <div class="icon">⚙️</div>
+        <h3>業務自動化ツール開発</h3>
+        <p>リサーチ、文章作成、SNS投稿、顧客管理など、毎日の繰り返し作業をAIとプログラムで自動化するツールを開発します。</p>
+      </div>
+      <div class="service fade">
+        <div class="icon">🏠</div>
+        <h3>HP・LP制作</h3>
+        <p>スマホ対応のモダンなホームページを制作。チャットボットや予約導線を組み込んだ「集客する」サイトにします。</p>
+      </div>
+      <div class="service fade">
+        <div class="icon">🤝</div>
+        <h3>AI導入サポート</h3>
+        <p>「AIを業務に使いたいが何から始めれば…」に伴走。現場の業務を聞き、効果の出るところから小さく導入します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 制作実績 -->
+<section id="works">
+  <div class="container">
+    <div class="section-label">WORKS</div>
+    <h2 class="section-title">制作実績（自主開発ツール）</h2>
+    <div class="works-grid">
+      <div class="work fade">
+        <div class="work-thumb thumb-a">📍</div>
+        <div class="work-body">
+          <div class="work-tag">リサーチ自動化</div>
+          <h3>店舗Web集客・弱点分析ツール</h3>
+          <p>Google Places APIでエリア内の店舗情報を一括取得し、口コミ数・写真・HP登録状況からWeb集客の弱点を自動判定。営業リストと提案骨子まで自動生成します。</p>
+          <div class="chips">
+            <span class="chip">Node.js</span><span class="chip">Google Places API</span><span class="chip">CLI</span>
+          </div>
+        </div>
+      </div>
+      <div class="work fade">
+        <div class="work-thumb thumb-c">✉️</div>
+        <div class="work-body">
+          <div class="work-tag">文章生成AI</div>
+          <h3>営業文パーソナライズ生成ツール</h3>
+          <p>相手の店舗情報・Web上の弱点を入力すると、Claude APIが相手ごとに最適化した営業文を複数パターン生成。目的（通常営業／モニター募集）や送信チャネル別に文面を自動で切り替えます。</p>
+          <div class="chips">
+            <span class="chip">Claude API</span><span class="chip">JavaScript</span><span class="chip">プロンプト設計</span>
+          </div>
+        </div>
+      </div>
+      <div class="work fade">
+        <div class="work-thumb thumb-d">💬</div>
+        <div class="work-body">
+          <div class="work-tag">チャットボット</div>
+          <h3>チャットボット作成ツール</h3>
+          <p>店舗のメニュー・営業時間・よくある質問を入力するだけで、HPに組み込めるAIチャットボットの設定を生成。Difyと連携し、24時間の自動応対を実現します。</p>
+          <div class="chips">
+            <span class="chip">Dify</span><span class="chip">JavaScript</span><span class="chip">プロンプト設計</span>
+          </div>
+        </div>
+      </div>
+      <div class="work fade">
+        <div class="work-thumb thumb-e">📊</div>
+        <div class="work-body">
+          <div class="work-tag">業務管理</div>
+          <h3>営業管理ツール</h3>
+          <p>見込み客のステータス管理から成約までのパイプラインをブラウザだけで完結。インストール不要・1ファイルで動く軽量設計です。</p>
+          <div class="chips">
+            <span class="chip">JavaScript</span><span class="chip">LocalStorage</span><span class="chip">1ファイル設計</span>
+          </div>
+        </div>
+      </div>
+      <div class="work fade">
+        <div class="work-thumb thumb-f">🏠</div>
+        <div class="work-body">
+          <div class="work-tag">Web制作</div>
+          <h3>店舗向けホームページ制作</h3>
+          <p>美容サロンを想定したモダンなHPサンプル。スマホファーストのレスポンシブ設計で、予約導線とチャットボットの組み込みに対応しています。</p>
+          <div class="chips">
+            <span class="chip">HTML/CSS</span><span class="chip">レスポンシブ</span><span class="chip">チャットボット組込</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="works-note">各ツールは実際に動くデモをオンラインでお見せできます。お気軽にお問い合わせください。</p>
+  </div>
+</section>
+
+<!-- 技術スタック -->
+<section id="stack">
+  <div class="container">
+    <div class="section-label">SKILLS</div>
+    <h2 class="section-title">技術スタック</h2>
+    <div class="stack-list">
+      <div class="stack-item">Claude API<span>文章生成・チャットボット</span></div>
+      <div class="stack-item">Gemini API<span>コンテンツ自動生成</span></div>
+      <div class="stack-item">Dify<span>チャットボット基盤</span></div>
+      <div class="stack-item">Node.js / Express<span>ツール・API開発</span></div>
+      <div class="stack-item">JavaScript<span>フロントエンド</span></div>
+      <div class="stack-item">HTML / CSS<span>レスポンシブWeb制作</span></div>
+      <div class="stack-item">Google Places API<span>店舗データ分析</span></div>
+      <div class="stack-item">プロンプト設計<span>生成AIの業務適用</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 進め方 -->
+<section id="flow">
+  <div class="container">
+    <div class="section-label">FLOW</div>
+    <h2 class="section-title">ご依頼の進め方</h2>
+    <div class="flow">
+      <div class="flow-step fade">
+        <h3>ヒアリング</h3>
+        <p>メール・チャットでのやり取りを中心に、困りごとと業務の流れを伺います。オンライン打ち合わせにも対応します。</p>
+      </div>
+      <div class="flow-step fade">
+        <h3>ご提案・お見積り</h3>
+        <p>解決策を「まず小さく試せる形」でご提案。動くプロトタイプを見ていただいてから判断できます。</p>
+      </div>
+      <div class="flow-step fade">
+        <h3>開発・納品・保守</h3>
+        <p>開発中も進捗を随時共有。納品後の修正・運用サポート（月額）まで対応します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- お問い合わせ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact fade">
+      <div class="section-label">CONTACT</div>
+      <h2>まずは、困りごとを聞かせてください</h2>
+      <p>「これって自動化できる？」の段階で大丈夫です。相談・お見積りは無料。1営業日以内にご返信します。</p>
+      <a class="btn btn-primary" href="mailto:sinohara1055@gmail.com?subject=%E3%81%94%E7%9B%B8%E8%AB%87%EF%BC%88%E3%83%9D%E3%83%BC%E3%83%88%E3%83%95%E3%82%A9%E3%83%AA%E3%82%AA%E7%B5%8C%E7%94%B1%EF%BC%89">メールで相談する</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">© 2026 Atsushi Takeda — AI × Business Automation</div>
+</footer>
+
+</body>
+</html>
